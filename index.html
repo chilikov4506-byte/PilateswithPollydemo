@@ -374,6 +374,50 @@ footer li a:hover{color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:14px 24px;border-radius:999px;font-size:14.5px;z-index:300;transition:.4s}
 .toast.on{transform:translateX(-50%) translateY(0)}
 .wa{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
+/* ===== MOBILE UX + CONTACT v2 ===== */
+html,body{overflow-x:clip}
+.sched{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+@media(max-width:860px){.sched{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.slot-row{flex-wrap:wrap;gap:6px 12px;padding:14px 16px}.slot-row .d{min-width:0;font-size:20px}.slot-row .w{flex:1 1 100%;order:3;font-size:14px}.slot-row .pill{margin-left:auto}}
+.car-dots{display:none}
+@media(max-width:640px){
+ .svc-grid,.rt-grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -28px;padding:4px 28px 8px;scroll-padding:0 28px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .svc-grid::-webkit-scrollbar,.rt-grid::-webkit-scrollbar{display:none}
+ .svc-grid>*,.rt-grid>*{flex:0 0 84%;scroll-snap-align:start}
+ .svc-grid>.rv,.rt-grid>.rv{opacity:1;transform:none}
+ .svc:hover,.rt:hover{transform:none}
+ .car-dots{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:14px}
+ .car-dots i{width:7px;height:7px;border-radius:99px;background:#d9cbc3;transition:.3s}
+ .car-dots i.on{width:22px;background:var(--rose-d)}
+ .car-hint{font-size:12.5px;color:var(--muted);margin-left:8px}
+}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:start}
+.ct-card{background:var(--ink);color:#fff;border-radius:24px;padding:36px;position:relative;overflow:hidden}
+.ct-card::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:var(--peach);opacity:.12;right:-110px;top:-120px}
+.ct-me{display:flex;align-items:center;gap:16px;position:relative}
+.ct-me img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.85)}
+.ct-me b{display:block;font-family:var(--serif);font-size:26px;font-weight:600}
+.ct-me span{font-size:14px;color:#d8cdc8}
+.ct-lead{color:#d8cdc8;margin:20px 0 22px;font-size:15.5px;position:relative}
+.ct-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.ct-act{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:13px 14px;transition:.25s;min-width:0}
+.ct-act:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.ct-act span{width:40px;height:40px;flex:none;border-radius:50%;background:var(--peach);color:var(--ink);display:grid;place-items:center;font-weight:600;font-size:17px}
+.ct-act div{min-width:0}.ct-act b{display:block;font-weight:500;font-size:15px}
+.ct-act small{display:block;font-size:12.5px;color:#cbbfb9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct-where{margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);display:grid;gap:14px;position:relative}
+.ct-where div{display:flex;gap:12px;align-items:flex-start}
+.ct-where span{color:var(--peach);font-size:18px;line-height:1.4;width:22px;text-align:center;flex:none}
+.ct-where p{font-size:14.5px;color:#d8cdc8}.ct-where b{display:block;color:#fff;font-weight:500}
+.ct-form{padding:36px}
+.ct-sub{color:var(--muted);font-size:14.5px;margin:-8px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--cream);font-size:14px;color:var(--ink);transition:.2s}
+.chip:hover{border-color:var(--rose)}
+.chip.on{background:var(--rose-d);border-color:var(--rose-d);color:#fff}
+@media(max-width:860px){.ct{grid-template-columns:minmax(0,1fr);gap:22px}}
+@media(max-width:600px){.ct-card,.ct-form{padding:24px 20px;border-radius:20px}.ct-acts{grid-template-columns:1fr 1fr}.ct-act{padding:11px;gap:10px}.ct-act span{width:34px;height:34px;font-size:15px}}
+
 </style>
 </head>
 <body class="full">
@@ -669,27 +713,45 @@ function paintImgs(root){(root||document).querySelectorAll("[data-img]").forEach
 <div class="page" id="p-contact">
   <div class="phead wrap"><div class="eyebrow">Контакт</div><h1>Да поговорим</h1><p>Пиши ми за тренировка, група, офис пилатес или ритрийт. Отговарям лично.</p></div>
   <section style="padding-top:30px">
-    <div class="wrap contact">
-      <div>
-        <div class="c-list">
-          <a href="tel:0879154031"><span class="c-ic">☏</span>0879 154 031</a>
-          <a href="#"><span class="c-ic">✉</span>hello@pilateswithpolly.bg</a>
-          <div><span class="c-ic">⌖</span>София · у дома, в офиса и в Calma Yoga Studio Azul</div>
-          <a href="https://www.facebook.com/PilatessPolly" target="_blank"><span class="c-ic">f</span>Пилатес с Поли във Facebook</a>
+    <div class="wrap ct">
+      <aside class="ct-card">
+        <div class="ct-me">
+          <img data-img="polly_238" alt="Поли Боянова">
+          <div><b>Поли Боянова</b><span>Пилатес треньор · София</span></div>
         </div>
-        <img data-img="class_1" alt="Групова практика" style="border-radius:var(--r);margin-top:10px">
-      </div>
-      <form class="form" onsubmit="event.preventDefault();toast('Съобщението е изпратено. Поли ще ти отговори скоро.');this.reset()">
+        <p class="ct-lead">Най-бързо ще ме намериш по телефона или в WhatsApp. Ако предпочиташ да пишеш – формата е до теб.</p>
+        <div class="ct-acts">
+          <a class="ct-act" href="tel:0879154031"><span>☏</span><div><b>Обади се</b><small>0879 154 031</small></div></a>
+          <a class="ct-act" href="#" onclick="event.preventDefault();toast('Отваря WhatsApp разговор с Поли.')"><span>✆</span><div><b>WhatsApp</b><small>пиши директно</small></div></a>
+          <a class="ct-act" href="https://www.facebook.com/PilatessPolly" target="_blank"><span>f</span><div><b>Messenger</b><small>Пилатес с Поли</small></div></a>
+          <a class="ct-act" href="#" onclick="event.preventDefault()"><span>✉</span><div><b>Имейл</b><small>hello@pilateswithpolly.bg</small></div></a>
+        </div>
+        <div class="ct-where">
+          <div><span>⌖</span><p><b>Къде тренираме</b>У дома, в офиса или в Calma Yoga Studio Azul, София</p></div>
+          <div><span>◷</span><p><b>Групова практика</b>Всеки четвъртък от 17:30</p></div>
+        </div>
+      </aside>
+      <form class="form ct-form" onsubmit="event.preventDefault();toast('Съобщението е изпратено. Поли ще ти отговори скоро.');this.reset();this.querySelectorAll('.chip').forEach((c,i)=>c.classList.toggle('on',i===0))">
         <h3>Изпрати запитване</h3>
-        <div class="row2"><div class="fld"><label>Име</label><input required></div><div class="fld"><label>Телефон</label><input required></div></div>
+        <p class="ct-sub">Отнема по-малко от минута.</p>
+        <div class="fld"><label>Интересувам се от</label>
+          <div class="chips">
+            <button type="button" class="chip on">Индивидуална тренировка</button>
+            <button type="button" class="chip">Групова практика</button>
+            <button type="button" class="chip">Офис пилатес</button>
+            <button type="button" class="chip">Живот без пауза (40+)</button>
+            <button type="button" class="chip full-only">Ритрийт</button>
+          </div>
+        </div>
+        <div class="row2"><div class="fld"><label>Име</label><input required></div><div class="fld"><label>Телефон</label><input required type="tel"></div></div>
         <div class="fld"><label>Имейл</label><input type="email"></div>
-        <div class="fld"><label>Интересувам се от</label><select><option>Индивидуална тренировка</option><option>Групова практика</option><option>Офис пилатес</option><option>Живот без пауза (40+)</option><option class="full-only">Ритрийт</option></select></div>
-        <div class="fld"><label>Съобщение</label><textarea rows="4"></textarea></div>
-        <button class="btn btn-dark" style="justify-content:center">Изпрати</button>
+        <div class="fld"><label>Съобщение</label><textarea rows="4" placeholder="Разкажи накратко какво търсиш…"></textarea></div>
+        <button class="btn btn-dark" style="justify-content:center">Изпрати запитването →</button>
       </form>
     </div>
   </section>
 </div>
+
 
 <!-- FOOTER -->
 <footer>
@@ -808,6 +870,12 @@ document.getElementById('cmpBtn').onclick = () => openM(`
 
 // ===== unlock =====
 document.addEventListener('click',e=>{const u=e.target.closest('[data-unlock]');if(!u)return;e.preventDefault();e.stopPropagation();const box=u.closest('.lockable');setMode('full');document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.mode==='full'));if(box){box.classList.remove('glow');void box.offsetWidth;box.classList.add('glow')}toast('Цялостен пакет – отключено');},true);
+
+// ===== mobile carousels + chips =====
+document.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;c.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c))});
+function carDots(){document.querySelectorAll('.svc-grid,.rt-grid').forEach(g=>{let d=g.nextElementSibling;if(!d||!d.classList.contains('car-dots')){d=document.createElement('div');d.className='car-dots';g.after(d);g.addEventListener('scroll',()=>upd(g,d),{passive:true})}const n=g.children.length;d.innerHTML=Array.from({length:n},()=>'<i></i>').join('')+'<span class="car-hint">плъзни →</span>';upd(g,d)})}
+function upd(g,d){const k=g.children[0]?g.children[0].getBoundingClientRect().width+14:1;const i=Math.round(g.scrollLeft/k);d.querySelectorAll('i').forEach((x,j)=>x.classList.toggle('on',j===i));const h=d.querySelector('.car-hint');if(h&&g.scrollLeft>10)h.style.opacity=0}
+carDots();
 
 // ===== modal helpers =====
 const ov=document.getElementById('ov'),mb=document.getElementById('mBody');
